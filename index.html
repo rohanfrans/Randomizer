@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Randomizer Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">Rohan Francis C R</div>
+
+            <div>
+                <h2>RANDOMIZER<span>PRO</span></h2>
+                <p>SMART NUMBER GENERATOR</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span> ONLINE
+        </div>
+    </header>
+
+    <main>
+
+        <!-- WELCOME -->
+        <div class="welcome">
+            <h1>Generate Your <span>Lucky Number.</span></h1>
+            <p>Simple. Fast. Completely Random.</p>
+        </div>
+
+        <!-- NUMBER CARD -->
+        <section class="number-card">
+
+            <div class="card-top">
+                <span>YOUR RANDOM NUMBER</span>
+                <span class="dice">⚄</span>
+            </div>
+
+            <div id="result" class="number">?</div>
+
+            <div class="range">
+
+                <div>
+                    <small>START NUMBER</small>
+                    <h3 id="start">-</h3>
+                </div>
+
+                <div class="range-line"></div>
+
+                <div>
+                    <small>END NUMBER</small>
+                    <h3 id="end">-</h3>
+                </div>
+
+            </div>
+
+            <button class="generate-btn" id="generateBtn" onclick="generateNumber()">
+                <span>⟳</span> GENERATE NUMBER
+            </button>
+
+            <p class="hint" id="hint">
+                Each number appears only once per round.
+            </p>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="progress-card">
+
+            <div class="progress-heading">
+                <h3>Round Progress</h3>
+                <span id="progressText">0 / 0</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-details">
+                <span id="usedText">Used: 0</span>
+                <span id="remainingText">Remaining: 0</span>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌗</div>
+
+                <div>
+                    <h2 id="count">0</h2>
+                    <p>GENERATED NUMBERS</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">◈</div>
+
+                <div>
+                    <h2 id="last">-</h2>
+                    <p>LAST GENERATED</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section class="history-card">
+
+            <div class="history-heading">
+                <h3>Recent Numbers</h3>
+
+                <button onclick="clearHistory()">
+                    Clear History
+                </button>
+            </div>
+
+            <div id="history" class="history">
+                <p class="empty">Your generated numbers will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+
+            <button class="change-btn" onclick="changeRange()">
+                ⚙ Change Number Range
+            </button>
+
+            <button class="restart-btn" onclick="restartRound()">
+                ↻ Restart Round
+            </button>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>RANDOMIZER PRO © 2026</p>
+        <p>Made for smarter random selection ✦</p>
+    </footer>
+
+</div>
+
+
+<!-- RANGE SETUP MODAL -->
+
+<div class="modal" id="setupModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">✦</div>
+
+        <h2>Configure Your Range</h2>
+
+        <p>Choose your starting and ending numbers.</p>
+
+        <label>STARTING NUMBER</label>
+
+        <input
+            type="number"
+            id="startInput"
+            placeholder="Enter start number"
+        >
+
+        <label>ENDING NUMBER</label>
+
+        <input
+            type="number"
+            id="endInput"
+            placeholder="Enter end number"
+        >
+
+        <p id="error"></p>
+
+        <button onclick="saveRange()">
+            SAVE & CONTINUE →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ROUND COMPLETE MODAL -->
+
+<div class="modal" id="completeModal">
+
+    <div class="modal-box complete-box">
+
+        <div class="modal-icon">🏆</div>
+
+        <h2>Round Completed!</h2>
+
+        <p>Congratulations! Every number has been generated exactly once.</p>
+
+        <button onclick="newRound()">
+            START NEW ROUND →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
