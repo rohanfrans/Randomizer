@@ -3,10 +3,9 @@ let startNumber;
 let endNumber;
 let count = 0;
 let historyList = [];
+let availableNumbers = [];
 
-const modal = document.getElementById("setupModal");
-
-// Initialize application
+// Initialize
 function initialize() {
     const savedRange = sessionStorage.getItem("numberRange");
 
@@ -17,6 +16,7 @@ function initialize() {
 
         modal.style.display = "none";
         updateRange();
+        startNewRound();
     } else {
         modal.style.display = "flex";
     }
@@ -29,7 +29,7 @@ function saveRange() {
     const error = document.getElementById("error");
 
     if (start.trim() === "" || end.trim() === "") {
-        error.textContent = "Please enter both numbers.";
+        error.textContent = "Enter both numbers.";
         return;
     }
 
@@ -42,7 +42,12 @@ function saveRange() {
     }
 
     if (s > e) {
-        error.textContent = "Ending number must be greater than or equal to starting number.";
+        error.textContent = "End must be greater than or equal to start.";
+        return;
+    }
+
+    if (e - s > 9999) {
+        error.textContent = "Maximum range is 10,000 numbers.";
         return;
     }
 
@@ -50,36 +55,62 @@ function saveRange() {
     endNumber = e;
 
     sessionStorage.setItem("numberRange", JSON.stringify({
-        start: startNumber,
-        end: endNumber
+        start: s,
+        end: e
     }));
 
     modal.style.display = "none";
 
+    count = 0;
+    historyList = [];
+
     document.getElementById("result").textContent = "?";
+    document.getElementById("count").textContent = "0";
+    document.getElementById("last").textContent = "-";
+
     updateRange();
+    startNewRound();
+    updateHistory();
 }
 
-// Update range display
+// Start a new round
+function startNewRound() {
+    availableNumbers = [];
+
+    for (let i = startNumber; i <= endNumber; i++) {
+        availableNumbers.push(i);
+    }
+
+    // Shuffle numbers
+    for (let i = availableNumbers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [availableNumbers[i], availableNumbers[j]] =
+        [availableNumbers[j], availableNumbers[i]];
+    }
+
+    count = 0;
+}
+
+// Display range
 function updateRange() {
     document.getElementById("start").textContent = startNumber;
     document.getElementById("end").textContent = endNumber;
 }
 
-// Generate random number
+// Generate without repetition
 function generateNumber() {
-    const random = crypto.getRandomValues(new Uint32Array(1))[0];
-    const range = endNumber - startNumber + 1;
 
-    // Uniform random integer
-    const limit = Math.floor(4294967296 / range) * range;
-    let value = random;
+    if (availableNumbers.length === 0) {
+        document.getElementById("message")?.remove();
 
-    while (value >= limit) {
-        value = crypto.getRandomValues(new Uint32Array(1))[0];
+        alert("All numbers have been generated! Starting a new round.");
+
+        startNewRound();
+        return;
     }
 
-    const number = startNumber + (value % range);
+    const number = availableNumbers.pop();
 
     const result = document.getElementById("result");
 
@@ -96,14 +127,16 @@ function generateNumber() {
 
     historyList.unshift(number);
 
-    if (historyList.length > 10) {
-        historyList.pop();
-    }
-
     updateHistory();
+
+    if (availableNumbers.length === 0) {
+        setTimeout(() => {
+            alert("Round completed! All numbers have been generated.");
+        }, 300);
+    }
 }
 
-// Update recent number history
+// Update history
 function updateHistory() {
     const history = document.getElementById("history");
 
@@ -138,5 +171,4 @@ function changeRange() {
     modal.style.display = "flex";
 }
 
-// Start
 initialize();
