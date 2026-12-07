@@ -1,4 +1,3 @@
-
 let startNumber;
 let endNumber;
 let count = 0;
